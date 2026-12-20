@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irian · 作品集 2026</title>
+<meta name="description" content="Irian 的作品集：交互网页、3D 实验、影像与事件分析。七张光盘沿轨道排开，拖拽转动，点击进入。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c8321e'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23f2f0ed'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
+
+<header class="topbar">
+  <span class="mono topbar-side">PORTFOLIO — 2026</span>
+  <nav class="topbar-nav">
+    <a class="brand" href="#" id="brand">IRIAN<sup>®</sup></a>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <button class="nav-btn" type="button" data-act="works">作品</button>
+    <button class="nav-btn" type="button" data-act="about">关于</button>
+    <a class="nav-btn" href="https://irian510.github.io/blog/" target="_blank" rel="noopener">博客 ↗</a>
+  </nav>
+  <span class="mono topbar-side topbar-side--r">SEVEN DISCS · MMXXVI</span>
+</header>
+
+<main class="index" id="index">
+
+  <span class="crop c-tl" aria-hidden="true"></span>
+  <span class="crop c-tr" aria-hidden="true"></span>
+  <span class="crop c-bl" aria-hidden="true"></span>
+  <span class="crop c-br" aria-hidden="true"></span>
+
+  <div class="frame" aria-hidden="true">
+    <span class="gridline g-v1"></span>
+    <span class="gridline g-v2"></span>
+    <span class="gridline g-h1"></span>
+  </div>
+
+  <div class="stage" id="stage">
+
+    <svg class="orbit" id="orbit" viewBox="0 0 800 800" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse class="orbit-line" cx="400" cy="400" rx="398" ry="398"/>
+      <ellipse class="orbit-glow" cx="400" cy="400" rx="398" ry="398"/>
+      <ellipse class="orbit-tick" cx="400" cy="400" rx="372" ry="372"/>
+      <ellipse class="orbit-inner" cx="400" cy="400" rx="250" ry="250"/>
+    </svg>
+
+    <div class="tray" id="tray">
+      <div class="tray-ring" id="discs"></div>
+    </div>
+
+  </div>
+
+  <aside class="hero-bio" aria-label="个人简介">
+    <p class="mono hero-kicker">PROFILE — 简介</p>
+    <h1 class="hero-name">Irian</h1>
+    <p class="hero-line">新闻传播学院在读。做交互网页、3D 实验与影像叙事，习惯把抽象的东西做成能上手摸的样子。</p>
+    <dl class="hero-facts">
+      <div><dt class="mono">方向</dt><dd>交互设计 · 视觉叙事 · 生成影像</dd></div>
+      <div><dt class="mono">工具</dt><dd>HTML / CSS / JS / Three.js / Astro</dd></div>
+      <div><dt class="mono">状态</dt><dd>七件作品 · 全部独立完成</dd></div>
+    </dl>
+    <p class="hint mono">拖拽 / 滚轮 / ← → 转光盘　·　点击最前那张进入</p>
+  </aside>
+
+  <aside class="rail">
+    <section class="meta" id="meta" aria-label="当前作品">
+      <p class="mono meta-kicker" id="metaKicker">SELECTED WORKS · 07</p>
+      <h2 class="meta-title" id="metaTitle">凌晨三点的证词</h2>
+      <p class="meta-en mono" id="metaEn">TESTIMONY AT 03:00</p>
+      <dl class="meta-rows" id="metaRows"></dl>
+      <p class="meta-note mono" id="metaNote"></p>
+      <p class="meta-quote" id="noteA">把科普做成一场审讯。</p>
+    </section>
+
+    <nav class="index-list" id="indexList" aria-label="作品索引">
+      <p class="mono index-head">INDEX — 索引</p>
+      <div class="index-rows" id="indexRows"></div>
+    </nav>
+  </aside>
+
+  <span class="vlabel mono" aria-hidden="true">SEVEN DISCS · ONE ARCHIVE · MMXXVI</span>
+
+  <p class="orbit-cap mono" aria-hidden="true"><span></span>ORBITAL ARCHIVE — SEVEN DISCS, ONE SYSTEM<span></span></p>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track mono">
+      <span>INTERACTIVE WEB</span><span>·</span><span>3D EXPERIMENT</span><span>·</span><span>VISUAL NARRATIVE</span><span>·</span><span>GENERATED FILM</span><span>·</span><span>SLEEP · PANOPTICON · CHANG'AN · ELASTIC · HUANG · MONET · NALAN</span><span>·</span><span>SEVEN WORKS · MMXXVI</span><span>·</span>
+      <span>INTERACTIVE WEB</span><span>·</span><span>3D EXPERIMENT</span><span>·</span><span>VISUAL NARRATIVE</span><span>·</span><span>GENERATED FILM</span><span>·</span><span>SLEEP · PANOPTICON · CHANG'AN · ELASTIC · HUANG · MONET · NALAN</span><span>·</span><span>SEVEN WORKS · MMXXVI</span><span>·</span>
+    </div>
+  </div>
+
+  <div class="numeral" id="numeral" aria-hidden="true">01</div>
+</main>
+
+<section class="detail" id="detail" hidden aria-label="作品详情">
+  <div class="detail-bg" id="detailBg" aria-hidden="true"></div>
+  <button class="detail-back mono" type="button" id="detailBack">← 返回序列</button>
+  <div class="detail-stack" id="detailStack"></div>
+  <div class="detail-strip" id="detailStrip"></div>
+  <div class="detail-body">
+    <div class="detail-left">
+      <p class="detail-desc" id="detailDesc"></p>
+      <p class="detail-en" id="detailEn"></p>
+      <div class="detail-actions">
+        <button class="btn" type="button" id="detailOpen">进入作品</button>
+        <button class="btn btn--ghost" type="button" id="detailClose">返回</button>
+      </div>
+    </div>
+    <dl class="detail-spec" id="detailSpec"></dl>
+  </div>
+  <div class="detail-foot mono">
+    <span id="detailNo">01 / 07</span>
+    <span>© IRIAN 2026</span>
+  </div>
+</section>
+
+<div class="jump" id="jump" hidden aria-hidden="true"></div>
+
+<section class="viewer" id="viewer" hidden aria-label="作品预览">
+  <header class="viewer-bar">
+    <span class="mono" id="viewerTitle">作品</span>
+    <span class="viewer-tools">
+      <a class="mono viewer-link" id="viewerExternal" href="#" target="_blank" rel="noopener">新窗口 ↗</a>
+      <button class="mono viewer-close" type="button" id="viewerClose">关闭 ✕</button>
+    </span>
+  </header>
+  <div class="viewer-stage" id="viewerStage"></div>
+</section>
+
+<section class="about" id="about" hidden aria-label="关于">
+  <button class="detail-back mono" type="button" id="aboutBack">← 返回</button>
+  <div class="about-inner">
+    <h2 class="about-title">Irian</h2>
+    <p class="about-text">
+      新闻传播学院在读，做交互网页、3D 实验和影像。<br>
+      这套作品集把七件东西放在一条光盘轨道上：每一张盘是一件作品，<br>
+      拖拽转动，点击最前那张打开。
+    </p>
+    <dl class="about-spec mono">
+      <div><dt>身份</dt><dd>学生 / 独立完成</dd></div>
+      <div><dt>方向</dt><dd>交互设计 · 视觉叙事 · 生成影像</dd></div>
+      <div><dt>技术</dt><dd>HTML / CSS / JavaScript / Three.js / Astro</dd></div>
+      <div><dt>年份</dt><dd>2026</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

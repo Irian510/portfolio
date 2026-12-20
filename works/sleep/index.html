@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="凌晨三点的证词：以黑红电影分镜重建睡眠周期、熬夜代价与补觉悖论。">
+  <title>凌晨三点的证词｜电影版</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="intro">
+  <a class="skip-link" href="#main">跳至案件正文</a>
+
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 32 32"><path d="M3 16h24M18 7l9 9-9 9" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+      <symbol id="icon-brain" viewBox="0 0 80 80">
+        <path d="M39 15c-7-9-21-3-19 7-11 0-14 15-6 20-6 10 4 22 14 17 4 10 17 8 20-1 9 7 21-1 18-11 12-4 11-19 2-23 2-12-13-17-20-9-3-5-6-6-9-6Z" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path d="M40 14v50M25 27l15 8 17-11M22 48l18-8 20 12" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="m45 18-9 21 11-3-7 23" fill="none" stroke="#B20D1C" stroke-width="5"/>
+      </symbol>
+      <symbol id="icon-mask" viewBox="0 0 80 80">
+        <path d="M12 12h56v28c0 18-12 28-28 32-16-4-28-14-28-32Z" fill="currentColor"/>
+        <path d="M20 31h16v10H20ZM44 31h16v10H44Z" fill="#EEE9DF"/>
+        <path d="M25 53c9-8 21-8 30 0" fill="none" stroke="#B20D1C" stroke-width="5"/>
+      </symbol>
+      <symbol id="icon-heart" viewBox="0 0 80 80">
+        <path d="M40 68S8 50 8 28C8 9 31 6 40 21 49 6 72 9 72 28c0 22-32 40-32 40Z" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M10 42h15l6-14 11 28 8-20 6 6h14" fill="none" stroke="#B20D1C" stroke-width="4"/>
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 80 80">
+        <path d="M40 7 68 18v20c0 18-12 29-28 35C24 67 12 56 12 38V18Z" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="m40 7 7 19-9 9 12 10-10 28" fill="none" stroke="#B20D1C" stroke-width="5"/>
+      </symbol>
+      <symbol id="icon-scale" viewBox="0 0 80 80">
+        <path d="M40 10v56M15 68h50M13 25h54" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="m15 25-9 25h20l-11-25Zm50 0-9 25h20L65 25Z" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path d="m11 17 58 16" stroke="#B20D1C" stroke-width="5"/>
+      </symbol>
+      <symbol id="icon-tape" viewBox="0 0 80 80">
+        <path d="M8 16h64v48H8Z" fill="none" stroke="currentColor" stroke-width="5"/>
+        <circle cx="27" cy="37" r="9" fill="none" stroke="currentColor" stroke-width="4"/>
+        <circle cx="53" cy="37" r="9" fill="none" stroke="currentColor" stroke-width="4"/>
+        <path d="M20 64 60 16M12 54l56-28" stroke="#B20D1C" stroke-width="5"/>
+      </symbol>
+      <symbol id="icon-magpie" viewBox="0 0 240 160">
+        <path d="M27 126c30-6 46-23 53-46 6-21 19-40 45-47 20-5 34 3 40 15l38 4-33 13c-1 27-17 48-48 53l-48 30 17-37c-19-1-42 6-64 15Z" fill="currentColor"/>
+        <path d="M103 62c20-18 45-12 51 8-17-5-31 4-43 24-12-5-15-19-8-32Z" fill="#EEE9DF"/>
+        <path d="m76 107-57 28 68-12M119 116l-6 25M132 113l4 25" fill="none" stroke="currentColor" stroke-width="7"/>
+        <circle cx="151" cy="46" r="4" fill="#B20D1C"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="transition-layer red-layer" id="red-layer" aria-hidden="true">
+    <div class="transition-orbit"></div>
+    <div class="transition-caption">
+      <span class="transition-chapter" id="transition-chapter">SC—0300</span>
+      <span class="transition-scene" id="transition-scene">案发现场</span>
+    </div>
+    <i class="flying-sheet sheet-a"></i><i class="flying-sheet sheet-b"></i><i class="flying-sheet sheet-c"></i>
+  </div>
+  <div class="transition-layer white-layer" id="white-layer" aria-hidden="true" hidden></div>
+
+  <div class="cinematic-overlay" aria-hidden="true">
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+  </div>
+
+  <header class="case-header">
+    <button class="case-brand" type="button" data-go="intro" aria-label="返回案件首页">
+      <span class="brand-sigil" aria-hidden="true"></span><span>SLEEP CASE</span><b>03:00</b>
+    </button>
+    <nav class="chapter-nav" aria-label="案件章节">
+      <ol>
+        <li><button type="button" data-go="intro" aria-current="step"><span>00</span><b>案发</b></button></li>
+        <li><button type="button" data-go="cycle"><span>01</span><b>周期</b></button></li>
+        <li><button type="button" data-go="evidence"><span>02</span><b>证据</b></button></li>
+        <li><button type="button" data-go="paradox"><span>03</span><b>反转</b></button></li>
+        <li><button type="button" data-go="test"><span>04</span><b>自测</b></button></li>
+        <li><button type="button" data-go="verdict"><span>05</span><b>结案</b></button></li>
+      </ol>
+    </nav>
+    <span class="case-id">SC—0300<br>CASE FILE</span>
+  </header>
+
+  <main id="main">
+    <section class="screen intro-screen is-active" id="intro" data-title="案发现场" aria-labelledby="intro-title">
+      <div class="intro-copy camera-layer">
+        <p class="eyebrow"><span>A SLEEP INVESTIGATION</span><span>案件 SC—0300</span></p>
+        <h1 id="intro-title"><span>凌晨三点</span><br><em>的证词</em></h1>
+        <p class="intro-subtitle">睡眠周期与熬夜代价</p>
+        <p class="intro-lead">夜已沉默，身体仍在作证。<br>沿着一枚红色指针，重建被偷走的睡眠。</p>
+        <button class="primary-btn" id="enter-case" type="button"><span>进入案发现场</span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+      </div>
+
+      <figure class="intro-scene camera-layer" aria-label="红色圆环中的床、三点闹钟与喜鹊剪影">
+        <svg viewBox="0 0 900 820" role="img" aria-label="巨型红色圆环、黑色床铺和停在指针上的喜鹊">
+          <circle class="orbit orbit-outer" cx="505" cy="402" r="338" fill="none" stroke="#EEE9DF" stroke-width="2" stroke-dasharray="4 16"/>
+          <circle cx="505" cy="402" r="294" fill="#B20D1C"/>
+          <circle class="orbit orbit-inner" cx="505" cy="402" r="252" fill="none" stroke="#080808" stroke-width="22" stroke-dasharray="2 32"/>
+          <path d="M505 84v55M505 666v55M187 402h55M768 402h55" stroke="#EEE9DF" stroke-width="8"/>
+          <g class="clock-minute-hand"><path d="M505 402V162" stroke="#EEE9DF" stroke-width="13"/><path d="m505 145-15 32h30Z" fill="#EEE9DF"/></g>
+          <g class="clock-hour-hand"><path d="M505 402h188" stroke="#080808" stroke-width="22"/><path d="m714 402-36-18v36Z" fill="#080808"/></g>
+          <circle cx="505" cy="402" r="30" fill="#EEE9DF"/><circle cx="505" cy="402" r="12" fill="#080808"/>
+          <g class="bed-silhouette">
+            <path d="M292 438h380v177H292Z" fill="#080808"/>
+            <path d="M319 411h132c48 0 75 32 75 82H319Z" fill="#EEE9DF"/>
+            <path d="M334 429h83c23 0 38 14 42 38H334Z" fill="#080808"/>
+            <path d="M292 576h380v39H292ZM310 615h24v69h-24ZM632 615h24v69h-24Z" fill="#080808"/>
+            <path d="M459 474c36-38 89-28 103 16l110 42v83H459Z" fill="#080808"/>
+            <circle cx="550" cy="465" r="45" fill="#080808"/>
+            <path d="m554 457 22 5-19 10" fill="#EEE9DF"/><circle cx="565" cy="455" r="5" fill="#B20D1C"/>
+          </g>
+          <g class="intro-magpie" transform="translate(607 189) scale(.78)"><use href="#icon-magpie" color="#080808"></use></g>
+          <path d="M105 654 240 519M83 612l54-53M720 116l58-58" stroke="#B20D1C" stroke-width="5"/>
+          <path d="M92 225h112v18H92ZM63 257h176v7H63Z" fill="#EEE9DF"/>
+        </svg>
+        <figcaption><span>现场重建 / 03:00</span><span>身体记得每一次晚睡</span></figcaption>
+      </figure>
+      <span class="giant-index" aria-hidden="true">00</span>
+      <span class="vertical-note" aria-hidden="true">THE BODY KEEPS THE EVIDENCE</span>
+    </section>
+
+    <section class="screen cycle-screen" id="cycle" data-title="睡眠周期" aria-labelledby="cycle-title" hidden>
+      <div class="cycle-copy camera-layer">
+        <p class="eyebrow">CHAPTER 01 / 时间线重建</p>
+        <h1 id="cycle-title">一夜睡眠，<br><em>不是一条直线。</em></h1>
+        <p class="scene-lead">成人通常每晚经历 <strong>4—6 个周期</strong>，每个约 90 分钟。它是近似结构，不是精确闹钟。</p>
+        <div class="stage-tabs" role="group" aria-label="选择睡眠阶段">
+          <button class="stage-tab is-active" type="button" data-stage="0" aria-pressed="true"><span>N1</span><small>入睡过渡</small></button>
+          <button class="stage-tab" type="button" data-stage="1" aria-pressed="false"><span>N2</span><small>浅睡主体</small></button>
+          <button class="stage-tab" type="button" data-stage="2" aria-pressed="false"><span>N3</span><small>深睡阶段</small></button>
+          <button class="stage-tab" type="button" data-stage="3" aria-pressed="false"><span>REM</span><small>快速眼动</small></button>
+        </div>
+        <div class="stage-control">
+          <label for="stage-slider">拖动纸带，逐段调查</label>
+          <input id="stage-slider" type="range" min="0" max="3" step="1" value="0" aria-valuetext="N1 入睡过渡">
+          <div class="range-labels" aria-hidden="true"><span>N1</span><span>N2</span><span>N3</span><span>REM</span></div>
+        </div>
+      </div>
+
+      <div class="typewriter-scene camera-layer" aria-hidden="true">
+        <div class="paper-roll">
+          <div class="paper-registration"><span>90 MIN / CYCLE</span><span>SC—0300</span></div>
+          <svg viewBox="0 0 720 350">
+            <path d="M35 224h90v-62h90v94h90V98h90v130h90V61h90v163h90" fill="none" stroke="#080808" stroke-width="17" stroke-linejoin="miter"/>
+            <path d="M35 264h630M35 284h630" stroke="#080808" stroke-width="3"/>
+            <path d="M445 45v250" stroke="#B20D1C" stroke-width="7" stroke-dasharray="16 13"/>
+            <circle cx="445" cy="227" r="17" fill="#B20D1C"/>
+            <path d="M35 310v22h126v-22M161 310v22h126v-22M287 310v22h126v-22M413 310v22h126v-22M539 310v22h126v-22" fill="none" stroke="#080808" stroke-width="4"/>
+          </svg>
+          <div class="typed-lines"><i></i><i></i><i></i></div>
+        </div>
+        <svg class="typewriter" viewBox="0 0 850 390">
+          <path d="M92 55h666l70 278H22Z" fill="#080808" stroke="#EEE9DF" stroke-width="5"/>
+          <path d="M153 0h544l35 95H118Z" fill="#080808" stroke="#EEE9DF" stroke-width="5"/>
+          <path d="M174 22h502M157 45h536M141 68h568" stroke="#B20D1C" stroke-width="7"/>
+          <g fill="#EEE9DF">
+            <circle cx="168" cy="140" r="22"/><circle cx="230" cy="140" r="22"/><circle cx="292" cy="140" r="22"/><circle cx="354" cy="140" r="22"/><circle cx="416" cy="140" r="22"/><circle cx="478" cy="140" r="22"/><circle cx="540" cy="140" r="22"/><circle cx="602" cy="140" r="22"/><circle cx="664" cy="140" r="22"/>
+            <circle cx="139" cy="199" r="22"/><circle cx="205" cy="199" r="22"/><circle cx="271" cy="199" r="22"/><circle cx="337" cy="199" r="22"/><circle cx="403" cy="199" r="22"/><circle cx="469" cy="199" r="22"/><circle cx="535" cy="199" r="22"/><circle cx="601" cy="199" r="22"/><circle cx="667" cy="199" r="22"/><circle cx="733" cy="199" r="22"/>
+          </g>
+          <path d="M218 259h412l26 47H192Z" fill="#B20D1C"/>
+          <path d="M22 333h806v34H22Z" fill="#B20D1C"/>
+        </svg>
+      </div>
+
+      <aside class="stage-note camera-layer" aria-live="polite">
+        <span class="note-index" id="stage-index">01 / 04</span>
+        <h2 id="stage-name">N1 · 入睡过渡</h2>
+        <p id="stage-description">从清醒迈向睡眠的短暂过渡，肌肉逐渐放松，也更容易被唤醒。</p>
+        <p class="evidence-tag" id="stage-tag">线索：入睡不是瞬间断电</p>
+      </aside>
+      <div class="interruption-key"><i aria-hidden="true"></i><span>红色断点：晚睡与夜间觉醒会截断周期</span></div>
+      <span class="giant-index" aria-hidden="true">01</span>
+    </section>
+
+    <section class="screen evidence-screen" id="evidence" data-title="熬夜代价" aria-labelledby="evidence-title" hidden>
+      <div class="evidence-heading camera-layer">
+        <p class="eyebrow">CHAPTER 02 / 证物交叉比对</p>
+        <h1 id="evidence-title">熬夜留下的<br><em>六条证据。</em></h1>
+        <p>点击飞散的纸页，查看身体留下的调查记录。</p>
+      </div>
+      <div class="stair-scene camera-layer" aria-hidden="true">
+        <svg viewBox="0 0 1000 700" preserveAspectRatio="none">
+          <path d="M250 700V580h130V460h130V340h130V220h130V100h230v600Z" fill="#B20D1C"/>
+          <path d="M250 580h130V460h130V340h130V220h130V100h230" fill="none" stroke="#EEE9DF" stroke-width="4"/>
+          <path d="M692 104c0-33 19-59 48-59s48 26 48 59c0 24-11 40-28 53l60 111-47 20-59-113-54 114-49-20 65-127c-11-10-16-23-16-38Z" fill="#080808"/>
+          <path d="m679 261-77 176M770 268l91 154" stroke="#080808" stroke-width="37"/>
+        </svg>
+      </div>
+      <div class="evidence-grid camera-layer">
+        <button class="evidence-card" type="button" data-evidence="attention" aria-pressed="false">
+          <span class="card-face card-front"><span class="card-no">证物 / 01</span><svg><use href="#icon-brain"></use></svg><strong>注意力</strong><small>REACTION / FOCUS</small></span>
+          <span class="card-face card-back"><span class="card-no">调查记录 / 01</span><strong>反应与专注</strong><p>睡眠不足可能让注意维持、反应速度与判断表现下降；主观“还行”，未必等于客观表现不受影响。</p><small>再次点击归档</small></span>
+        </button>
+        <button class="evidence-card" type="button" data-evidence="emotion" aria-pressed="false">
+          <span class="card-face card-front"><span class="card-no">证物 / 02</span><svg><use href="#icon-mask"></use></svg><strong>情绪</strong><small>EMOTION / STRESS</small></span>
+          <span class="card-face card-back"><span class="card-no">调查记录 / 02</span><strong>情绪调节</strong><p>睡眠不足常与易怒、压力感升高和情绪调节困难同时出现，但不能仅凭一次熬夜判断长期心理状态。</p><small>再次点击归档</small></span>
+        </button>
+        <button class="evidence-card" type="button" data-evidence="heart" aria-pressed="false">
+          <span class="card-face card-front"><span class="card-no">证物 / 03</span><svg><use href="#icon-heart"></use></svg><strong>心血管</strong><small>HEART / LOAD</small></span>
+          <span class="card-face card-back"><span class="card-no">调查记录 / 03</span><strong>长期负荷</strong><p>长期睡眠不足与部分心血管风险指标相关。这里呈现的是群体研究线索，不是对个人病情的诊断。</p><small>再次点击归档</small></span>
+        </button>
+        <button class="evidence-card" type="button" data-evidence="immune" aria-pressed="false">
+          <span class="card-face card-front"><span class="card-no">证物 / 04</span><svg><use href="#icon-shield"></use></svg><strong>免疫</strong><small>IMMUNE / DEFENCE</small></span>
+          <span class="card-face card-back"><span class="card-no">调查记录 / 04</span><strong>防御系统</strong><p>睡眠参与免疫调节。持续缺觉可能削弱部分免疫反应，但一次晚睡不会让“免疫归零”。</p><small>再次点击归档</small></span>
+        </button>
+        <button class="evidence-card" type="button" data-evidence="metabolism" aria-pressed="false">
+          <span class="card-face card-front"><span class="card-no">证物 / 05</span><svg><use href="#icon-scale"></use></svg><strong>代谢</strong><small>ENERGY / BALANCE</small></span>
+          <span class="card-face card-back"><span class="card-no">调查记录 / 05</span><strong>能量平衡</strong><p>睡眠不足可能影响食欲调节、胰岛素敏感性与活动选择；饮食、运动和个体差异也会共同作用。</p><small>再次点击归档</small></span>
+        </button>
+        <button class="evidence-card" type="button" data-evidence="memory" aria-pressed="false">
+          <span class="card-face card-front"><span class="card-no">证物 / 06</span><svg><use href="#icon-tape"></use></svg><strong>记忆巩固</strong><small>MEMORY / ARCHIVE</small></span>
+          <span class="card-face card-back"><span class="card-no">调查记录 / 06</span><strong>信息归档</strong><p>睡眠有助于部分记忆的巩固与整合。熬夜压缩的不只是时长，也可能改变不同睡眠阶段的分布。</p><small>再次点击归档</small></span>
+        </button>
+      </div>
+      <div class="board-status"><span>已查验证物</span><strong><output id="evidence-count">0</output> / 6</strong><span id="evidence-hint">还剩 6 张证物卡未查验</span></div>
+      <span class="giant-index" aria-hidden="true">02</span>
+    </section>
+
+    <section class="screen paradox-screen" id="paradox" data-title="补觉悖论" aria-labelledby="paradox-title" hidden>
+      <div class="paradox-copy camera-layer">
+        <p class="eyebrow">CHAPTER 03 / 证词出现矛盾</p>
+        <h1 id="paradox-title">补觉，<br><em>不等于完全还清。</em></h1>
+        <div class="paradox-controls" role="group" aria-label="选择作息方案">
+          <button type="button" class="option-btn is-active" data-plan="weekend" aria-pressed="true"><span>方案 A</span>工作日 6h + 周末 10h</button>
+          <button type="button" class="option-btn" data-plan="steady" aria-pressed="false"><span>方案 B</span>每天 7.5h</button>
+        </div>
+      </div>
+
+      <figure class="paradox-figure camera-layer" id="paradox-figure" aria-label="补觉与规律作息的正负形对比">
+        <svg viewBox="0 0 960 390" role="img" aria-label="日历睡眠块、红色缺口与咖啡杯">
+          <path d="M25 340 935 50" stroke="#B20D1C" stroke-width="4" stroke-dasharray="16 12"/>
+          <g id="left-calendar">
+            <path d="M45 45h350v275H45Z" fill="#080808" stroke="#EEE9DF" stroke-width="4"/>
+            <path d="M45 45h350v54H45Z" fill="#B20D1C"/>
+            <path d="M110 25v40M330 25v40" stroke="#EEE9DF" stroke-width="12"/>
+            <g id="left-bars" fill="#EEE9DF"><path d="M75 220h30v70H75ZM125 220h30v70h-30ZM175 220h30v70h-30ZM225 220h30v70h-30ZM275 220h30v70h-30Z"/></g>
+            <path d="M75 140h250M75 170h250" stroke="#EEE9DF" stroke-width="4" stroke-dasharray="12 10"/>
+          </g>
+          <g id="right-calendar">
+            <path d="M565 45h350v275H565Z" fill="#EEE9DF" stroke="#080808" stroke-width="5"/>
+            <path d="M565 45h350v54H565Z" fill="#080808"/>
+            <path d="M630 25v40M850 25v40" stroke="#B20D1C" stroke-width="12"/>
+            <g id="right-bars" fill="#080808"><path d="M610 140h54v150h-54ZM684 140h54v150h-54Z"/></g>
+            <path id="sleep-gap" d="M758 140h120v150H758Z" fill="#B20D1C"/>
+            <path d="M758 140h120v150H758Z" fill="none" stroke="#080808" stroke-width="4" stroke-dasharray="12 10"/>
+          </g>
+          <g class="coffee-symbol">
+            <path d="M430 135h90v78c0 30-18 46-45 46s-45-16-45-46Z" fill="#B20D1C" stroke="#080808" stroke-width="5"/>
+            <path d="M520 153h18c38 0 38 49 0 49h-18" fill="none" stroke="#080808" stroke-width="8"/>
+            <path d="M450 95c-18 16 18 20 0 36M485 95c-18 16 18 20 0 36" fill="none" stroke="#080808" stroke-width="6"/>
+            <path d="M475 265v95" stroke="#B20D1C" stroke-width="5" stroke-dasharray="10 10"/>
+          </g>
+        </svg>
+        <figcaption><span id="left-caption">工作日 / 6h × 5</span><span id="right-caption">周末 / 10h × 2</span></figcaption>
+      </figure>
+
+      <svg class="pen-scene camera-layer" viewBox="0 0 900 650" aria-hidden="true">
+        <path d="m698-30 114 78-399 523-126 43 25-130Z" fill="#EEE9DF" stroke="#080808" stroke-width="8"/>
+        <path d="m698-30 55 37-400 523-41-46Z" fill="#B20D1C"/>
+        <path d="m312 484 101 87-126 43Z" fill="#080808"/>
+        <path d="m287 614 25-37 22 18Z" fill="#B20D1C"/>
+      </svg>
+
+      <div class="paradox-findings camera-layer">
+        <div class="finding-main"><span>调查结论</span><h2 id="plan-title">总时长接近，节律仍然错位</h2><p id="plan-description">周末延长睡眠可能缓解部分困倦，但不一定完全逆转工作日睡眠不足带来的影响；起床时间大幅漂移，还可能让周日夜间入睡更困难。</p></div>
+        <div class="finding-facts"><div><span>作息波动</span><strong id="plan-variation">约 4 小时</strong></div><div><span>红色缺口</span><strong id="plan-gap">仍然存在</strong></div><div><span>咖啡因半衰期</span><strong>约 5 小时*</strong></div></div>
+        <p class="fine-print">* 咖啡因代谢存在明显个体差异。每天 7.5 小时只是比较示例，并非人人适用的硬性标准。</p>
+      </div>
+      <span class="giant-index" aria-hidden="true">03</span>
+    </section>
+
+    <section class="screen test-screen" id="test" data-title="睡眠自测" aria-labelledby="test-title" hidden>
+      <div class="test-heading camera-layer"><p class="eyebrow">CHAPTER 04 / 最后一组证据</p><h1 id="test-title">今晚，<br><em>几点睡？</em></h1><p>拖动红 / 黑指针，或使用时间滑块。跨午夜自动按次日计算。</p></div>
+      <div class="clock-panel camera-layer">
+        <svg id="sleep-clock" class="sleep-clock" viewBox="0 0 440 440" role="img" aria-label="可拖动的入睡与起床时间钟表">
+          <circle cx="220" cy="220" r="196" fill="#080808"/>
+          <circle cx="220" cy="220" r="177" fill="#EEE9DF"/>
+          <circle cx="220" cy="220" r="158" fill="none" stroke="#080808" stroke-width="2"/>
+          <g id="clock-ticks"></g>
+          <path id="sleep-arc" fill="none" stroke="#B20D1C" stroke-width="16"/>
+          <g id="bed-hand" class="clock-hand bed-hand"><line x1="220" y1="220" x2="220" y2="74"/><circle cx="220" cy="74" r="13"/></g>
+          <g id="wake-hand" class="clock-hand wake-hand"><line x1="220" y1="220" x2="220" y2="101"/><circle cx="220" cy="101" r="12"/></g>
+          <circle cx="220" cy="220" r="20" fill="#080808"/><circle cx="220" cy="220" r="7" fill="#EEE9DF"/>
+        </svg>
+        <div class="clock-legend"><span><i class="red-dot"></i>入睡指针</span><span><i class="black-dot"></i>起床指针</span></div>
+      </div>
+
+      <div class="test-controls camera-layer">
+        <div class="time-control"><div><label for="bed-time">入睡时间</label><output id="bed-time-output" for="bed-time">23:30</output></div><input id="bed-time" type="range" min="0" max="1425" step="15" value="1410"><div class="range-labels"><span>00:00</span><span>12:00</span><span>23:45</span></div></div>
+        <div class="time-control"><div><label for="wake-time">起床时间</label><output id="wake-time-output" for="wake-time">07:00</output></div><input id="wake-time" type="range" min="0" max="1425" step="15" value="420"><div class="range-labels"><span>00:00</span><span>12:00</span><span>23:45</span></div></div>
+        <button class="primary-btn full-btn" id="make-verdict" type="button"><span>生成结案卡</span><svg aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+        <p class="keyboard-hint">TAB 选择滑块 · ← → 以 15 分钟调整</p>
+      </div>
+
+      <aside class="result-card is-normal camera-layer" id="result-card" aria-live="polite">
+        <div class="result-top"><span>初步鉴定 / PRELIMINARY</span><strong id="risk-label">睡眠时长在常见建议范围</strong></div>
+        <div class="duration-display"><span id="duration-hours">7</span><small>小时</small><span id="duration-minutes">30</span><small>分钟</small></div>
+        <div class="result-metrics"><div><span>近似完整周期</span><strong><output id="cycle-count">5</output> 个</strong></div><div><span>距 8h 参考缺口</span><strong id="sleep-debt">00:30</strong></div><div><span>跨午夜</span><strong id="midnight-flag">是</strong></div></div>
+        <p id="risk-advice">保持相对固定的入睡与起床时间，比偶尔一次“补到很久”更值得优先尝试。</p>
+      </aside>
+      <span class="giant-index" aria-hidden="true">04</span>
+    </section>
+
+    <section class="screen verdict-screen" id="verdict" data-title="结案清单" aria-labelledby="verdict-title" hidden>
+      <div class="detective-scene camera-layer" aria-hidden="true">
+        <svg viewBox="0 0 900 820">
+          <circle cx="520" cy="350" r="330" fill="#B20D1C"/>
+          <path d="M105 820 173 437l102-59 13-80c-42-22-54-80-32-128 23-50 82-70 128-44 43 25 57 80 34 128l-16 99 117 84 55 383Z" fill="#080808" stroke="#EEE9DF" stroke-width="4"/>
+          <path d="m221 148 58-107h100l55 107ZM167 155h319l-37 45H198Z" fill="#080808"/>
+          <path d="m276 378 61 91 65-116 52 61-87 162-40-89-54 102-64-65Z" fill="#EEE9DF"/>
+          <path d="M508 820 555 483l94-66 3-73c-32-25-38-74-18-113 23-45 77-59 116-32 36 24 47 73 27 115l-5 89 91 75 37 342Z" fill="#080808" stroke="#EEE9DF" stroke-width="4"/>
+          <path d="m610 218 42-85h86l45 85ZM568 224h252l-31 37H594Z" fill="#080808"/>
+          <path d="m649 417 55 77 68-91 34 52-81 140-42-80-40 89-54-60Z" fill="#B20D1C"/>
+          <g transform="translate(635 93) scale(.7)"><use href="#icon-magpie" color="#EEE9DF"></use></g>
+        </svg>
+      </div>
+
+      <div class="verdict-report camera-layer">
+        <div class="verdict-heading"><p class="eyebrow">CHAPTER 05 / 调查结案</p><h1 id="verdict-title">把今晚，<br><em>还给睡眠。</em></h1><p>不追求完美作息，先完成一件可执行的小事。</p></div>
+        <div class="verdict-summary"><span>你的睡眠记录</span><strong id="verdict-time">23:30 — 07:00</strong><p><span id="verdict-duration">7 小时 30 分钟</span> / 约 <span id="verdict-cycles">5</span> 个完整周期</p></div>
+        <div class="checklist" role="group" aria-label="睡眠卫生结案清单">
+          <button type="button" class="check-item" data-check="0" aria-pressed="false"><span class="check-box" aria-hidden="true"></span><span class="check-number">01</span><span><strong>固定起床</strong><small>先稳定每天醒来的时间</small></span></button>
+          <button type="button" class="check-item" data-check="1" aria-pressed="false"><span class="check-box" aria-hidden="true"></span><span class="check-number">02</span><span><strong>规律作息</strong><small>减少工作日与周末的大幅漂移</small></span></button>
+          <button type="button" class="check-item" data-check="2" aria-pressed="false"><span class="check-box" aria-hidden="true"></span><span class="check-number">03</span><span><strong>减少屏幕</strong><small>睡前给光线与信息刺激降温</small></span></button>
+          <button type="button" class="check-item" data-check="3" aria-pressed="false"><span class="check-box" aria-hidden="true"></span><span class="check-number">04</span><span><strong>咖啡因截止</strong><small>为代谢预留数小时，观察个体反应</small></span></button>
+          <button type="button" class="check-item" data-check="4" aria-pressed="false"><span class="check-box" aria-hidden="true"></span><span class="check-number">05</span><span><strong>暗环境</strong><small>让卧室尽量黑暗、安静、舒适</small></span></button>
+          <button type="button" class="check-item" data-check="5" aria-pressed="false"><span class="check-box" aria-hidden="true"></span><span class="check-number">06</span><span><strong>短补觉</strong><small>白天小睡避免过晚、过长</small></span></button>
+        </div>
+        <div class="closing-panel"><div class="closing-status"><span>结案进度</span><strong><output id="check-count">0</output> / 6</strong><p id="closing-message">勾选你愿意从今晚开始执行的动作。</p></div><div class="case-stamp" id="case-stamp" aria-live="polite"><span>CASE</span><strong>待结案</strong><span>SC—0300</span></div></div>
+        <div class="verdict-actions"><button class="secondary-btn" id="restart-case" type="button">重新调查</button><button class="secondary-btn" id="reset-checklist" type="button">清空勾选</button></div>
+        <p class="disclaimer">本网页为视觉叙事与科普设计作业，不构成医学诊断或治疗建议。若长期存在严重失眠、明显日间嗜睡或打鼾伴呼吸暂停等情况，请咨询专业医疗人员。</p>
+      </div>
+      <span class="giant-index" aria-hidden="true">05</span>
+    </section>
+  </main>
+
+  <footer class="case-footer">
+    <button id="prev-screen" class="footer-btn" type="button" disabled><span aria-hidden="true">←</span> 上一章</button>
+    <p><span id="current-chapter">00 / 案发现场</span><span class="footer-help">ALT + ← → 切换章节</span></p>
+    <button id="next-screen" class="footer-btn" type="button">下一章 <span aria-hidden="true">→</span></button>
+  </footer>
+  <div class="sr-only" id="screen-announcement" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

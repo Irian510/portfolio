@@ -413,6 +413,25 @@ body {
   pointer-events: auto;
 }
 
+/* 光碟自转：封面、厚度层、中心孔、标签作为「物理盘面」一起转；
+   光泽、彩虹边、阴影、转盘刻度是光照/装饰层，留在外面不转。 */
+.disc-spin {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  animation: disc-spin 16s linear infinite;
+  transform-origin: 50% 50%;
+}
+/* 被抽到中央的「恒星」转得快一点，像正在播放的唱片 */
+.disc.is-active .disc-spin {
+  animation-duration: 8s;
+}
+@keyframes disc-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
 /* 盘面：图片型 */
 .disc-face {
   position: absolute;

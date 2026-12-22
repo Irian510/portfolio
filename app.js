@@ -217,14 +217,16 @@ const discEls = WORKS.map((w, i) => {
   ).join('');
 
   el.innerHTML = `
-    ${layers}
-    <div class="disc-face">${w.cover ? '' : `<span class="disc-type-word">${w.typeWord}</span>`}</div>
+    <div class="disc-spin">
+      ${layers}
+      <div class="disc-face">${w.cover ? '' : `<span class="disc-type-word">${w.typeWord}</span>`}</div>
+      <div class="disc-hub"></div>
+      <span class="disc-label">${w.no} — ${w.en}</span>
+    </div>
     <div class="disc-gloss"></div>
     <div class="disc-rim"></div>
     <i class="disc-shade" aria-hidden="true"></i>
     <i class="disc-platter" aria-hidden="true"></i>
-    <div class="disc-hub"></div>
-    <span class="disc-label">${w.no} — ${w.en}</span>
   `;
 
   discsRoot.appendChild(el);

@@ -344,7 +344,11 @@ function render() {
   const heroY = cy + G.ry * 0.04;   // 被抽出那张盘停的位置：轨道正中
 
   discEls.forEach((el, i) => {
-    const a = (i - pos) * SP;
+    /* 角度差，wrap 到 [-π, π]。
+       target 可以无限增长（滚到 7、14 都 OK），但渲染时角度必须折回一圈内，
+       否则 |a| 会超过 SP*0.54 导致 pull 一直是 0 —— 就是滚轮滚多了之后不再放大的 bug。 */
+    const aRaw = (i - pos) * SP;
+    const a = ((aRaw + Math.PI) % (2 * Math.PI)) - Math.PI;
     const depth = Math.cos(a);              // 1 = 正前，-1 = 正后
 
     const it = clamp(intro * 1.7 - i * 0.09, 0, 1);

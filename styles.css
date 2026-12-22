@@ -171,6 +171,38 @@ body {
 }
 .nav-btn:hover::after { right: 0; }
 
+/* 背景音乐开关：四根跳动的电平条 */
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.music-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+.music-bars i {
+  display: block;
+  width: 2px;
+  height: 3px;
+  background: currentColor;
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+.music-btn.is-on .music-bars i {
+  opacity: 0.95;
+  animation: music-bar 1.15s ease-in-out infinite;
+}
+.music-btn.is-on .music-bars i:nth-child(2) { animation-delay: 0.18s; }
+.music-btn.is-on .music-bars i:nth-child(3) { animation-delay: 0.42s; }
+.music-btn.is-on .music-bars i:nth-child(4) { animation-delay: 0.62s; }
+@keyframes music-bar {
+  0%, 100% { height: 3px; }
+  50%      { height: 10px; }
+}
+
 /* ---------- 主视图 ---------- */
 .index {
   position: fixed;

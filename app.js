@@ -167,6 +167,19 @@ WORKS.forEach((w) => {
   w.enDesc = e.desc || '';
 });
 
+/* ---------------- 音轨 ----------------
+   文件放在 assets/audio/ 下，名字必须和这里一致。
+   start / end 是该曲的「高潮段」起止秒数：end 为 0 表示放整首、自然循环。 */
+const AUDIO = {
+  '01': { file: '01-testimony.mp3', start: 0, end: 0 },  // The Other Side of Paradise —— 高潮段
+  '02': { file: '02-we-never.mp3',  start: 0, end: 0 },  // We Never —— 整首
+  '03': { file: '03-changan.mp3',   start: 0, end: 0 },  // 清平乐·禁庭春昼 —— 高潮段
+  '04': { file: '04-yong.mp3',      start: 0, end: 0 },  // 踊 / Ado —— 整首
+  '05': { file: '05-exodus.mp3',    start: 0, end: 0 },  // 出埃及记 —— 高潮段
+  '06': { file: '06-moonlight.mp3', start: 0, end: 0 },  // 月光奏鸣曲第一乐章 —— 高潮段
+  '07': { file: '07-lan.mp3',       start: 0, end: 0 }   // 知否片头曲「兰」—— 整首
+};
+
 /* ---------------- 元素 ---------------- */
 const orbit = document.getElementById('orbit');
 const stage = document.getElementById('stage');
@@ -432,6 +445,7 @@ function updateInfo() {
     metaEl.classList.add('swap');
 
     ripple();
+    Music.want(i);
   }, 180);
 }
 
@@ -590,10 +604,12 @@ function openDetail(i) {
   detail.hidden = false;
   detail.scrollTop = 0;
   document.body.style.overflow = 'hidden';
+  Music.suspend(true);
 }
 
 function closeDetail() {
   detail.hidden = true;
+  if (viewer.hidden) Music.suspend(false);
 }
 
 detailOpen.addEventListener('click', () => {
@@ -649,11 +665,13 @@ function openViewer(w) {
     viewerStage.appendChild(f);
   }
   viewer.hidden = false;
+  Music.suspend(true);
 }
 
 function closeViewer() {
   viewerStage.innerHTML = '';
   viewer.hidden = true;
+  if (detail.hidden) Music.suspend(false);
 }
 
 document.getElementById('viewerClose').addEventListener('click', closeViewer);
@@ -706,6 +724,162 @@ if (window.matchMedia('(pointer: fine)').matches) {
     requestAnimationFrame(loop);
   })();
 }
+
+/* ---------------- 背景音乐 ----------------
+   七张盘各配一首：转到哪件作品就交叉淡入那一首。
+   浏览器禁止无手势自动播放，所以真正出声要等用户第一次点击 / 拖拽 / 按键——
+   也就是老师说的那个权限问题，用「首次交互解锁」绕过去。 */
+const Music = (() => {
+  const VOL = 0.32;              // 正常音量，够听见又不盖住人声
+  const els = [new Audio(), new Audio()];   // 两条音轨交叉淡入淡出
+  els.forEach((a) => { a.hidden = true; document.body.appendChild(a); });
+  let slot = 0;                  // 当前在响的那条
+  let curNo = null;              // 当前曲目编号
+  let armed = true;              // 用户想听音乐
+  let gesture = false;           // 已经发生过一次用户手势
+  let suspended = false;         // 打开详情 / 预览时临时静音
+  let hasAudio = false;          // 至少一首真的能加载
+
+  const btn = document.getElementById('musicBtn');
+
+  els.forEach((a) => {
+    a.preload = 'auto';
+    a.volume = 0;
+
+    /* 高潮段循环：放到 end 就跳回 start */
+    a.addEventListener('timeupdate', () => {
+      const s = Number(a.dataset.start) || 0;
+      const e = Number(a.dataset.end) || 0;
+      if (e > s && a.currentTime >= e) a.currentTime = s;
+    });
+
+    a.addEventListener('canplay', () => {
+      if (hasAudio) return;
+      hasAudio = true;
+      paint();
+    });
+
+    a.addEventListener('error', () => { a.dataset.failed = '1'; });
+  });
+
+  const active = () => armed && gesture && !suspended;
+
+  function paint() {
+    btn.hidden = !hasAudio;
+    btn.classList.toggle('is-on', active());
+    btn.setAttribute('aria-pressed', active() ? 'true' : 'false');
+    btn.setAttribute('aria-label', active() ? '关闭背景音乐' : '播放背景音乐');
+  }
+
+  /* 音量渐变：每次换盘都从 0 淡到目标值，避免硬切 */
+  function fade(a, to, ms, then) {
+    const token = String(Math.random());
+    a.dataset.fade = token;
+    const from = a.volume;
+    const t0 = performance.now();
+    const tick = (t) => {
+      if (a.dataset.fade !== token) return;
+      const k = Math.min(1, (t - t0) / Math.max(1, ms));
+      a.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+      if (k < 1) requestAnimationFrame(tick);
+      else if (then) then();
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function setTrack(i, restart) {
+    const w = WORKS[i];
+    const c = w && AUDIO[w.no];
+    if (!c) return;
+    if (!restart && w.no === curNo) return;
+    curNo = w.no;
+
+    const prev = els[slot];
+    slot = (slot + 1) % 2;
+    const next = els[slot];
+
+    if (!next.src || !next.src.endsWith(c.file)) {
+      delete next.dataset.failed;
+      next.src = 'assets/audio/' + c.file;
+    }
+    next.dataset.start = String(c.start || 0);
+    next.dataset.end = String(c.end || 0);
+    /* 有截取段就手动跳回起点，否则整首自然循环 */
+    next.loop = !(c.end > c.start);
+
+    const go = () => {
+      if (next.dataset.failed === '1') return;
+      try { next.currentTime = c.start || 0; } catch (err) {}
+      const p = next.play();
+      if (p && p.catch) {
+        p.catch(() => { gesture = false; paint(); });
+      }
+      fade(next, VOL, 1200);
+      fade(prev, 0, 900, () => {
+        prev.pause();
+        try { prev.currentTime = 0; } catch (err) {}
+      });
+    };
+
+    if (next.readyState >= 1) go();
+    else next.addEventListener('loadedmetadata', go, { once: true });
+  }
+
+  function silence() {
+    curNo = null;
+    els.forEach((a) => fade(a, 0, 400, () => a.pause()));
+  }
+
+  /* 解锁：第一次点击 / 拖拽 / 按键后真正开始播放 */
+  function unlock() {
+    gesture = true;
+    if (armed && !suspended) setTrack(currentIndex, true);
+    paint();
+  }
+  window.addEventListener('pointerdown', unlock, { once: true, capture: true });
+  window.addEventListener('keydown', unlock, { once: true, capture: true });
+
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!hasAudio) return;
+    gesture = true;
+    if (active()) {
+      armed = false;
+      silence();
+    } else {
+      armed = true;
+      suspended = false;
+      setTrack(currentIndex, true);
+    }
+    paint();
+  });
+
+  return {
+    /* 转盘换到第 i 件作品 */
+    want(i) {
+      if (active()) setTrack(i, false);
+    },
+    /* 打开 / 关闭详情、预览时压掉音乐 */
+    suspend(on) {
+      suspended = on;
+      if (on) {
+        curNo = null;
+        els.forEach((a) => fade(a, 0, 380, () => a.pause()));
+      } else if (armed && gesture) {
+        setTrack(currentIndex, true);
+      }
+      paint();
+    },
+    /* 预热当前曲目，让按钮尽早出现 */
+    warm() {
+      const c = AUDIO[WORKS[currentIndex].no];
+      if (!c) return;
+      const a = els[0];
+      if (!a.src) a.src = 'assets/audio/' + c.file;
+    }
+  };
+})();
+Music.warm();
 
 /* ---------------- 启动 ---------------- */
 measure();

@@ -203,6 +203,7 @@ const viewerStage = document.getElementById('viewerStage');
 const viewerTitle = document.getElementById('viewerTitle');
 const viewerExternal = document.getElementById('viewerExternal');
 const about = document.getElementById('about');
+const docs = document.getElementById('docs');
 const cursor = document.getElementById('cursor');
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -529,7 +530,7 @@ let wheelLock = 0;
 window.addEventListener(
   'wheel',
   (e) => {
-    if (!detail.hidden || !viewer.hidden || !about.hidden) return;
+    if (!detail.hidden || !viewer.hidden || !about.hidden || !docs.hidden) return;
     const now = performance.now();
     if (now < wheelLock) return;
     const delta = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
@@ -548,8 +549,9 @@ window.addEventListener('keydown', (e) => {
     if (!viewer.hidden) return closeViewer();
     if (!detail.hidden) return closeDetail();
     if (!about.hidden) return closeAbout();
+    if (!docs.hidden) return closeDocs();
   }
-  if (!detail.hidden || !viewer.hidden || !about.hidden) return;
+  if (!detail.hidden || !viewer.hidden || !about.hidden || !docs.hidden) return;
   if (e.key === 'ArrowRight') {
     target = Math.round(target) + 1;
     updateInfo();
@@ -691,15 +693,29 @@ function closeAbout() {
 
 document.querySelectorAll('[data-act="about"]').forEach((b) => b.addEventListener('click', openAbout));
 document.getElementById('aboutBack').addEventListener('click', closeAbout);
+
+/* ---------------- 文档与仓库 ---------------- */
+function openDocs() {
+  docs.hidden = false;
+  docs.scrollTop = 0;
+}
+function closeDocs() {
+  docs.hidden = true;
+}
+document.querySelector('[data-act="docs"]').addEventListener('click', openDocs);
+document.getElementById('docsBack').addEventListener('click', closeDocs);
+
 document.querySelector('[data-act="works"]').addEventListener('click', () => {
   closeDetail();
   closeAbout();
+  closeDocs();
   closeViewer();
 });
 document.getElementById('brand').addEventListener('click', (e) => {
   e.preventDefault();
   closeDetail();
   closeAbout();
+  closeDocs();
   closeViewer();
   target = Math.round(target / WORKS.length) * WORKS.length;
   updateInfo();
